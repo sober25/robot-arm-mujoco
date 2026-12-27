@@ -1,0 +1,17 @@
+<mujoco model="robot_arm scene">
+ <include file="robot_arm.xml"/>
+ <statistic center="0 0 0.2" extent="0.5"/>
+ <visual><headlight diffuse=".5 .5 .5" ambient=".35 .35 .35" specular="0 0 0"/><global azimuth="130" elevation="-20" offwidth="1600" offheight="1200"/></visual>
+ <asset>
+  <texture type="skybox" builtin="gradient" rgb1=".85 .9 .95" rgb2=".55 .65 .75" width="256" height="256"/>
+  <texture name="grid" type="2d" builtin="checker" rgb1=".55 .58 .62" rgb2=".5 .53 .57" width="300" height="300"/>
+  <material name="grid" texture="grid" texrepeat="10 10" texuniform="true"/>
+ </asset>
+ <worldbody>
+  <light pos="0.5 -0.5 1.5" dir="-0.3 0.3 -1" directional="true"/>
+  <geom name="table" type="plane" size="0 0 .05" material="grid"/>
+ </worldbody>
+ <keyframe>
+  <key name="home" qpos="0 0 0 0 0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0"/>
+ </keyframe>
+</mujoco>

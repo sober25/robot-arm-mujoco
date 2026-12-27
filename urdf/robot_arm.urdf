@@ -1,0 +1,145 @@
+<?xml version="1.0"?>
+<!-- Generated from robot_arm.step. Zero pose: arm straight up, gripper closed. -->
+<robot name="robot_arm">
+ <mujoco><compiler meshdir="../meshes" strippath="false" discardvisual="false" fusestatic="false"/></mujoco>
+ <material name="print"><color rgba=".92 .92 .9 1"/></material>
+ <material name="mg996r"><color rgba=".08 .08 .08 1"/></material>
+ <material name="sg90"><color rgba=".1 .15 .8 1"/></material>
+ <material name="horn"><color rgba=".75 .6 .15 1"/></material>
+ <link name="base_link">
+  <inertial><origin xyz="-0.003160178 -0.001021465 0.02746768"/><mass value="0.138162"/><inertia ixx="0.000131324" iyy="0.000143764" izz="0.00019415" ixy="-4.48991e-06" ixz="-8.89713e-06" iyz="-2.87582e-06"/></inertial>
+  <visual><geometry><mesh filename="visual/base_link_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+  <visual><geometry><mesh filename="visual/base_link_mg996r.stl" scale="0.001 0.001 0.001"/></geometry><material name="mg996r"/></visual>
+  <collision><origin xyz="0 0 0.028"/><geometry><cylinder radius="0.049" length="0.056"/></geometry></collision>
+ </link>
+ <link name="turntable">
+  <inertial><origin xyz="-0.005866781 0.01814474 -0.01242099"/><mass value="0.110624"/><inertia ixx="6.92649e-05" iyy="7.19709e-05" izz="6.77962e-05" ixy="2.25341e-06" ixz="1.05044e-05" iyz="-1.14649e-05"/></inertial>
+  <visual><geometry><mesh filename="visual/turntable_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+  <visual><geometry><mesh filename="visual/turntable_mg996r.stl" scale="0.001 0.001 0.001"/></geometry><material name="mg996r"/></visual>
+  <visual><geometry><mesh filename="visual/turntable_horn.stl" scale="0.001 0.001 0.001"/></geometry><material name="horn"/></visual>
+  <collision><geometry><mesh filename="collision/turntable_1.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  <collision><geometry><mesh filename="collision/turntable_2.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  <collision><geometry><mesh filename="collision/turntable_mg996r.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+ </link>
+ <link name="upper_arm">
+  <inertial><origin xyz="-1.017962e-05 -0.003403743 0.0600016"/><mass value="0.0424656"/><inertia ixx="7.25686e-05" iyy="7.55122e-05" izz="6.03335e-06" ixy="-3.24142e-09" ixz="-1.17883e-09" iyz="1.80557e-07"/></inertial>
+  <visual><geometry><mesh filename="visual/upper_arm_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+  <visual><geometry><mesh filename="visual/upper_arm_horn.stl" scale="0.001 0.001 0.001"/></geometry><material name="horn"/></visual>
+  <collision><geometry><mesh filename="collision/upper_arm_print.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+ </link>
+ <link name="forearm">
+  <inertial><origin xyz="3.406563e-05 0.01876945 0.02722703"/><mass value="0.0975375"/><inertia ixx="0.000102175" iyy="9.41573e-05" izz="2.10686e-05" ixy="3.04109e-08" ixz="-1.89462e-07" iyz="1.55343e-05"/></inertial>
+  <visual><geometry><mesh filename="visual/forearm_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+  <visual><geometry><mesh filename="visual/forearm_mg996r.stl" scale="0.001 0.001 0.001"/></geometry><material name="mg996r"/></visual>
+  <visual><geometry><mesh filename="visual/forearm_sg90.stl" scale="0.001 0.001 0.001"/></geometry><material name="sg90"/></visual>
+  <collision><geometry><mesh filename="collision/forearm_print.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  <collision><geometry><mesh filename="collision/forearm_mg996r.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  <collision><geometry><mesh filename="collision/forearm_sg90.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+ </link>
+ <link name="wrist_roll">
+  <inertial><origin xyz="-0.005014125 0.003156061 0.1108366"/><mass value="0.0220645"/><inertia ixx="4.33452e-06" iyy="4.7425e-06" izz="2.85547e-06" ixy="-9.70633e-10" ixz="-5.85354e-09" iyz="-3.27703e-07"/></inertial>
+  <visual><geometry><mesh filename="visual/wrist_roll_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+  <visual><geometry><mesh filename="visual/wrist_roll_sg90.stl" scale="0.001 0.001 0.001"/></geometry><material name="sg90"/></visual>
+  <collision><geometry><mesh filename="collision/wrist_roll_print.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  <collision><geometry><mesh filename="collision/wrist_roll_sg90.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+ </link>
+ <link name="gripper_body">
+  <inertial><origin xyz="-0.003562565 0.002373331 0.03018602"/><mass value="0.0224433"/><inertia ixx="1.09873e-05" iyy="7.86576e-06" izz="5.94614e-06" ixy="4.20529e-07" ixz="6.1783e-07" iyz="2.804e-06"/></inertial>
+  <visual><geometry><mesh filename="visual/gripper_body_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+  <visual><geometry><mesh filename="visual/gripper_body_sg90.stl" scale="0.001 0.001 0.001"/></geometry><material name="sg90"/></visual>
+  <collision><geometry><mesh filename="collision/gripper_body_print.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  <collision><geometry><mesh filename="collision/gripper_body_sg90.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+ </link>
+ <link name="gear_a">
+  <inertial><origin xyz="-0.019 -0.000182216 0.005580592"/><mass value="0.00562642"/><inertia ixx="9.84452e-07" iyy="8.265e-07" izz="2.51726e-07" ixy="1.55466e-22" ixz="1.6954e-22" iyz="9.98763e-08"/></inertial>
+  <visual><geometry><mesh filename="visual/gear_a_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+ </link>
+ <link name="gear_b">
+  <inertial><origin xyz="-0.019 -0.0005936483 0.005551918"/><mass value="0.00562642"/><inertia ixx="9.84452e-07" iyy="8.42881e-07" izz="2.35345e-07" ixy="1.76491e-22" ixz="1.05851e-21" iyz="-1.70747e-08"/></inertial>
+  <visual><geometry><mesh filename="visual/gear_b_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+ </link>
+ <link name="finger_a">
+  <inertial><origin xyz="-0.01174986 0.006836823 0.02367894"/><mass value="0.00284123"/><inertia ixx="8.29909e-07" iyy="7.74873e-07" izz="6.46257e-08" ixy="-2.60686e-12" ixz="-4.52238e-12" iyz="-1.57333e-07"/></inertial>
+  <visual><geometry><mesh filename="visual/finger_a_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+  <collision><geometry><mesh filename="collision/finger_a_1.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  <collision><geometry><mesh filename="collision/finger_a_2.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  <collision><geometry><mesh filename="collision/finger_a_3.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  <collision><geometry><mesh filename="collision/finger_a_4.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+ </link>
+ <link name="finger_b">
+  <inertial><origin xyz="-0.01175014 -0.006727928 0.02371011"/><mass value="0.00284123"/><inertia ixx="8.29909e-07" iyy="7.76304e-07" izz="6.31946e-08" ixy="-2.58604e-12" ixz="4.53431e-12" iyz="1.54062e-07"/></inertial>
+  <visual><geometry><mesh filename="visual/finger_b_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+  <collision><geometry><mesh filename="collision/finger_b_1.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  <collision><geometry><mesh filename="collision/finger_b_2.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  <collision><geometry><mesh filename="collision/finger_b_3.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+  <collision><geometry><mesh filename="collision/finger_b_4.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+ </link>
+ <link name="bar_a">
+  <inertial><origin xyz="-0.016 -0.002178793 0.0153461"/><mass value="0.00101579"/><inertia ixx="1.3559e-07" iyy="1.31177e-07" izz="7.12172e-09" ixy="-3.53019e-23" ixz="1.04851e-22" iyz="1.79754e-08"/></inertial>
+  <visual><geometry><mesh filename="visual/bar_a_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+ </link>
+ <link name="bar_b">
+  <inertial><origin xyz="-0.016 -0.0003412381 0.01549624"/><mass value="0.00101579"/><inertia ixx="1.3559e-07" iyy="1.33667e-07" izz="4.63223e-09" ixy="4.1399e-23" ixz="-8.25793e-23" iyz="2.84281e-09"/></inertial>
+  <visual><geometry><mesh filename="visual/bar_b_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+ </link>
+ <joint name="base_yaw" type="continuous">
+  <parent link="base_link"/><child link="turntable"/>
+  <origin xyz="0 0 0.09628"/><axis xyz="0 0 1"/>
+  <limit effort="0.922" velocity="6.16"/>
+ </joint>
+ <joint name="shoulder" type="revolute">
+  <parent link="turntable"/><child link="upper_arm"/>
+  <origin xyz="-0.01391 0 0"/><axis xyz="0 1 0"/>
+  <limit lower="-1.5708" upper="1.5708" effort="0.922" velocity="6.16"/>
+ </joint>
+ <joint name="elbow" type="revolute">
+  <parent link="upper_arm"/><child link="forearm"/>
+  <origin xyz="0 0 0.12"/><axis xyz="0 1 0"/>
+  <limit lower="-1.5708" upper="1.5708" effort="0.922" velocity="6.16"/>
+ </joint>
+ <joint name="wrist_roll" type="continuous">
+  <parent link="forearm"/><child link="wrist_roll"/>
+  <origin xyz="0.0053 0.0095 0"/><axis xyz="0 0 1"/>
+  <limit effort="0.177" velocity="8.7"/>
+ </joint>
+ <joint name="wrist_bend" type="revolute">
+  <parent link="wrist_roll"/><child link="gripper_body"/>
+  <origin xyz="-0.005 0 0.11625"/><axis xyz="0 1 0"/>
+  <limit lower="-1.5708" upper="1.5708" effort="0.177" velocity="8.7"/>
+ </joint>
+ <joint name="gripper" type="revolute">
+  <parent link="gripper_body"/><child link="gear_a"/>
+  <origin xyz="0 -0.00389849 0.03799849"/><axis xyz="1 0 0"/>
+  <limit lower="0" upper="0.97738" effort="0.177" velocity="8.7"/>
+ </joint>
+ <joint name="gear_b" type="revolute">
+  <parent link="gripper_body"/><child link="gear_b"/>
+  <origin xyz="0 0.02300123 0.03799849"/><axis xyz="-1 0 0"/>
+  <limit lower="0" upper="0.97738" effort="0.177" velocity="8.7"/>
+  <mimic joint="gripper" multiplier="1"/>
+ </joint>
+ <joint name="bar_a" type="revolute">
+  <parent link="gripper_body"/><child link="bar_a"/>
+  <origin xyz="0 0.004984385 0.05796875"/><axis xyz="1 0 0"/>
+  <limit lower="0" upper="0.97738" effort="0.177" velocity="8.7"/>
+  <mimic joint="gripper" multiplier="1"/>
+ </joint>
+ <joint name="bar_b" type="revolute">
+  <parent link="gripper_body"/><child link="bar_b"/>
+  <origin xyz="0 0.01498439 0.05796875"/><axis xyz="-1 0 0"/>
+  <limit lower="0" upper="0.97738" effort="0.177" velocity="8.7"/>
+  <mimic joint="gripper" multiplier="1"/>
+ </joint>
+ <joint name="finger_a" type="revolute">
+  <parent link="gear_a"/><child link="finger_a"/>
+  <origin xyz="0 -0.004207965 0.03046072"/><axis xyz="-1 0 0"/>
+  <limit lower="0" upper="0.97738" effort="0.177" velocity="8.7"/>
+  <mimic joint="gripper" multiplier="1"/>
+ </joint>
+ <joint name="finger_b" type="revolute">
+  <parent link="gear_b"/><child link="finger_b"/>
+  <origin xyz="0 -5.802459e-05 0.03074995"/><axis xyz="1 0 0"/>
+  <limit lower="0" upper="0.97738" effort="0.177" velocity="8.7"/>
+  <mimic joint="gripper" multiplier="1"/>
+ </joint>
+</robot>

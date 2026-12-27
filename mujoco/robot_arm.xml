@@ -1,0 +1,182 @@
+<mujoco model="robot_arm">
+ <!-- Zero pose: arm straight up, gripper closed. Units: metres, kg, radians. -->
+ <compiler angle="radian" meshdir="../meshes" autolimits="true"/>
+ <option integrator="implicitfast" timestep="0.002" cone="elliptic" impratio="10"/>
+
+ <default>
+  <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2" mass="0"/></default>
+  <default class="collision"><geom type="mesh" group="3" mass="0" rgba=".9 .3 .3 .4"/></default>
+  <default class="finger"><geom type="mesh" group="3" mass="0" rgba=".2 .8 .3 .5" friction="1 .01 .001" condim="4"/></default>
+  <!-- Servo numbers: stall torque at 4.8 V. damping = stall torque / no-load speed. kp and armature are estimates. -->
+  <default class="mg996r"><joint damping="0.15" armature="0.007" frictionloss="0.01"/><position kp="25" dampratio="1" forcerange="-0.922 0.922"/></default>
+  <default class="sg90"><joint damping="0.02" armature="0.0015" frictionloss="0.002"/><position kp="5" dampratio="1" forcerange="-0.177 0.177"/></default>
+  <default class="linkage"><joint damping="0.0005" armature="0.00005"/></default>
+ </default>
+
+ <asset>
+  <material name="print" rgba=".92 .92 .9 1"/>
+  <material name="mg996r" rgba=".08 .08 .08 1"/>
+  <material name="sg90" rgba=".1 .15 .8 1"/>
+  <material name="horn" rgba=".75 .6 .15 1"/>
+  <mesh name="base_link_print" file="visual/base_link_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="base_link_mg996r" file="visual/base_link_mg996r.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="turntable_print" file="visual/turntable_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="turntable_mg996r" file="visual/turntable_mg996r.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="turntable_horn" file="visual/turntable_horn.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="turntable_1_col" file="collision/turntable_1.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="turntable_2_col" file="collision/turntable_2.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="turntable_mg996r_col" file="collision/turntable_mg996r.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="upper_arm_print" file="visual/upper_arm_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="upper_arm_horn" file="visual/upper_arm_horn.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="upper_arm_print_col" file="collision/upper_arm_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="forearm_print" file="visual/forearm_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="forearm_mg996r" file="visual/forearm_mg996r.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="forearm_sg90" file="visual/forearm_sg90.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="forearm_print_col" file="collision/forearm_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="forearm_mg996r_col" file="collision/forearm_mg996r.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="forearm_sg90_col" file="collision/forearm_sg90.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="wrist_roll_print" file="visual/wrist_roll_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="wrist_roll_sg90" file="visual/wrist_roll_sg90.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="wrist_roll_print_col" file="collision/wrist_roll_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="wrist_roll_sg90_col" file="collision/wrist_roll_sg90.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="gripper_body_print" file="visual/gripper_body_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="gripper_body_sg90" file="visual/gripper_body_sg90.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="gripper_body_print_col" file="collision/gripper_body_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="gripper_body_sg90_col" file="collision/gripper_body_sg90.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="gear_a_print" file="visual/gear_a_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="gear_b_print" file="visual/gear_b_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="finger_a_print" file="visual/finger_a_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="finger_a_1_col" file="collision/finger_a_1.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="finger_a_2_col" file="collision/finger_a_2.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="finger_a_3_col" file="collision/finger_a_3.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="finger_a_4_col" file="collision/finger_a_4.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="finger_b_print" file="visual/finger_b_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="finger_b_1_col" file="collision/finger_b_1.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="finger_b_2_col" file="collision/finger_b_2.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="finger_b_3_col" file="collision/finger_b_3.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="finger_b_4_col" file="collision/finger_b_4.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="bar_a_print" file="visual/bar_a_print.stl" scale="0.001 0.001 0.001"/>
+  <mesh name="bar_b_print" file="visual/bar_b_print.stl" scale="0.001 0.001 0.001"/>
+ </asset>
+
+ <worldbody>
+  <body name="base_link">
+   <inertial pos="-0.003160178 -0.001021465 0.02746768" mass="0.138162" fullinertia="0.000131324 0.000143764 0.00019415 -4.48991e-06 -8.89713e-06 -2.87582e-06"/>
+   <geom class="visual" mesh="base_link_print" material="print"/>
+   <geom class="visual" mesh="base_link_mg996r" material="mg996r"/>
+   <geom class="collision" type="cylinder" size="0.049 0.028" pos="0 0 0.028"/>
+   <body name="turntable" pos="0 0 0.09628">
+    <inertial pos="-0.005866781 0.01814474 -0.01242099" mass="0.110624" fullinertia="6.92649e-05 7.19709e-05 6.77962e-05 2.25341e-06 1.05044e-05 -1.14649e-05"/>
+    <joint name="base_yaw" class="mg996r" axis="0 0 1"/>
+    <geom class="visual" mesh="turntable_print" material="print"/>
+    <geom class="visual" mesh="turntable_mg996r" material="mg996r"/>
+    <geom class="visual" mesh="turntable_horn" material="horn"/>
+    <geom class="collision" mesh="turntable_1_col" name="turntable_1"/>
+    <geom class="collision" mesh="turntable_2_col" name="turntable_2"/>
+    <geom class="collision" mesh="turntable_mg996r_col" name="turntable_mg996r"/>
+    <body name="upper_arm" pos="-0.01391 0 0">
+     <inertial pos="-1.017962e-05 -0.003403743 0.0600016" mass="0.0424656" fullinertia="7.25686e-05 7.55122e-05 6.03335e-06 -3.24142e-09 -1.17883e-09 1.80557e-07"/>
+     <joint name="shoulder" class="mg996r" axis="0 1 0" range="-1.5708 1.5708"/>
+     <geom class="visual" mesh="upper_arm_print" material="print"/>
+     <geom class="visual" mesh="upper_arm_horn" material="horn"/>
+     <geom class="collision" mesh="upper_arm_print_col" name="upper_arm_print"/>
+     <body name="forearm" pos="0 0 0.12">
+      <inertial pos="3.406563e-05 0.01876945 0.02722703" mass="0.0975375" fullinertia="0.000102175 9.41573e-05 2.10686e-05 3.04109e-08 -1.89462e-07 1.55343e-05"/>
+      <joint name="elbow" class="mg996r" axis="0 1 0" range="-1.5708 1.5708"/>
+      <geom class="visual" mesh="forearm_print" material="print"/>
+      <geom class="visual" mesh="forearm_mg996r" material="mg996r"/>
+      <geom class="visual" mesh="forearm_sg90" material="sg90"/>
+      <geom class="collision" mesh="forearm_print_col" name="forearm_print"/>
+      <geom class="collision" mesh="forearm_mg996r_col" name="forearm_mg996r"/>
+      <geom class="collision" mesh="forearm_sg90_col" name="forearm_sg90"/>
+      <body name="wrist_roll" pos="0.0053 0.0095 0">
+       <inertial pos="-0.005014125 0.003156061 0.1108366" mass="0.0220645" fullinertia="4.33452e-06 4.7425e-06 2.85547e-06 -9.70633e-10 -5.85354e-09 -3.27703e-07"/>
+       <joint name="wrist_roll" class="sg90" axis="0 0 1"/>
+       <geom class="visual" mesh="wrist_roll_print" material="print"/>
+       <geom class="visual" mesh="wrist_roll_sg90" material="sg90"/>
+       <geom class="collision" mesh="wrist_roll_print_col" name="wrist_roll_print"/>
+       <geom class="collision" mesh="wrist_roll_sg90_col" name="wrist_roll_sg90"/>
+       <body name="gripper_body" pos="-0.005 0 0.11625">
+        <inertial pos="-0.003562565 0.002373331 0.03018602" mass="0.0224433" fullinertia="1.09873e-05 7.86576e-06 5.94614e-06 4.20529e-07 6.1783e-07 2.804e-06"/>
+        <joint name="wrist_bend" class="sg90" axis="0 1 0" range="-1.5708 1.5708"/>
+        <geom class="visual" mesh="gripper_body_print" material="print"/>
+        <geom class="visual" mesh="gripper_body_sg90" material="sg90"/>
+        <geom class="collision" mesh="gripper_body_print_col" name="gripper_body_print"/>
+        <geom class="collision" mesh="gripper_body_sg90_col" name="gripper_body_sg90"/>
+        <site name="grasp" pos="-0.01175 0.007536295 0.12" size="0.003" rgba="1 .5 0 1"/>
+        <body name="gear_a" pos="0 -0.00389849 0.03799849">
+         <inertial pos="-0.019 -0.000182216 0.005580592" mass="0.00562642" fullinertia="9.84452e-07 8.265e-07 2.51726e-07 1.55466e-22 1.6954e-22 9.98763e-08"/>
+         <joint name="gripper" class="sg90" axis="1 0 0" range="0 0.97738"/>
+         <geom class="visual" mesh="gear_a_print" material="print"/>
+         <body name="finger_a" pos="0 -0.004207965 0.03046072">
+          <inertial pos="-0.01174986 0.006836823 0.02367894" mass="0.00284123" fullinertia="8.29909e-07 7.74873e-07 6.46257e-08 -2.60686e-12 -4.52238e-12 -1.57333e-07"/>
+          <joint name="finger_a" class="linkage" axis="-1 0 0" range="0 0.97738"/>
+          <geom class="visual" mesh="finger_a_print" material="print"/>
+          <geom class="finger" mesh="finger_a_1_col" name="finger_a_1"/>
+          <geom class="finger" mesh="finger_a_2_col" name="finger_a_2"/>
+          <geom class="finger" mesh="finger_a_3_col" name="finger_a_3"/>
+          <geom class="finger" mesh="finger_a_4_col" name="finger_a_4"/>
+         </body>
+        </body>
+        <body name="gear_b" pos="0 0.02300123 0.03799849">
+         <inertial pos="-0.019 -0.0005936483 0.005551918" mass="0.00562642" fullinertia="9.84452e-07 8.42881e-07 2.35345e-07 1.76491e-22 1.05851e-21 -1.70747e-08"/>
+         <joint name="gear_b" class="linkage" axis="-1 0 0" range="0 0.97738"/>
+         <geom class="visual" mesh="gear_b_print" material="print"/>
+         <body name="finger_b" pos="0 -5.802459e-05 0.03074995">
+          <inertial pos="-0.01175014 -0.006727928 0.02371011" mass="0.00284123" fullinertia="8.29909e-07 7.76304e-07 6.31946e-08 -2.58604e-12 4.53431e-12 1.54062e-07"/>
+          <joint name="finger_b" class="linkage" axis="1 0 0" range="0 0.97738"/>
+          <geom class="visual" mesh="finger_b_print" material="print"/>
+          <geom class="finger" mesh="finger_b_1_col" name="finger_b_1"/>
+          <geom class="finger" mesh="finger_b_2_col" name="finger_b_2"/>
+          <geom class="finger" mesh="finger_b_3_col" name="finger_b_3"/>
+          <geom class="finger" mesh="finger_b_4_col" name="finger_b_4"/>
+         </body>
+        </body>
+        <body name="bar_a" pos="0 0.004984385 0.05796875">
+         <inertial pos="-0.016 -0.002178793 0.0153461" mass="0.00101579" fullinertia="1.3559e-07 1.31177e-07 7.12172e-09 -3.53019e-23 1.04851e-22 1.79754e-08"/>
+         <joint name="bar_a" class="linkage" axis="1 0 0" range="0 0.97738"/>
+         <geom class="visual" mesh="bar_a_print" material="print"/>
+        </body>
+        <body name="bar_b" pos="0 0.01498439 0.05796875">
+         <inertial pos="-0.016 -0.0003412381 0.01549624" mass="0.00101579" fullinertia="1.3559e-07 1.33667e-07 4.63223e-09 4.1399e-23 -8.25793e-23 2.84281e-09"/>
+         <joint name="bar_b" class="linkage" axis="-1 0 0" range="0 0.97738"/>
+         <geom class="visual" mesh="bar_b_print" material="print"/>
+        </body>
+       </body>
+      </body>
+     </body>
+    </body>
+   </body>
+  </body>
+ </worldbody>
+
+ <contact>
+  <!-- neighbours that touch by design -->
+  <exclude body1="base_link" body2="turntable"/>
+  <exclude body1="turntable" body2="upper_arm"/>
+  <exclude body1="upper_arm" body2="forearm"/>
+  <exclude body1="forearm" body2="wrist_roll"/>
+  <exclude body1="wrist_roll" body2="gripper_body"/>
+  <exclude body1="gripper_body" body2="finger_a"/>
+  <exclude body1="gripper_body" body2="finger_b"/>
+  <exclude body1="finger_a" body2="finger_b"/>
+ </contact>
+
+ <!-- One servo drives gear_a. The gears and linkage make everything else follow it. -->
+ <equality>
+  <joint joint1="gear_b" joint2="gripper" polycoef="0 1 0 0 0" solref="0.004 1" solimp="0.99 0.999 0.0001"/>
+  <joint joint1="bar_a" joint2="gripper" polycoef="0 1 0 0 0" solref="0.004 1" solimp="0.99 0.999 0.0001"/>
+  <joint joint1="bar_b" joint2="gripper" polycoef="0 1 0 0 0" solref="0.004 1" solimp="0.99 0.999 0.0001"/>
+  <joint joint1="finger_a" joint2="gripper" polycoef="0 1 0 0 0" solref="0.004 1" solimp="0.99 0.999 0.0001"/>
+  <joint joint1="finger_b" joint2="gripper" polycoef="0 1 0 0 0" solref="0.004 1" solimp="0.99 0.999 0.0001"/>
+ </equality>
+
+ <actuator>
+  <position name="base_yaw" class="mg996r" joint="base_yaw" ctrlrange="-3.1416 3.1416"/>
+  <position name="shoulder" class="mg996r" joint="shoulder" ctrlrange="-1.5708 1.5708"/>
+  <position name="elbow" class="mg996r" joint="elbow" ctrlrange="-1.5708 1.5708"/>
+  <position name="wrist_roll" class="sg90" joint="wrist_roll" ctrlrange="-3.1416 3.1416"/>
+  <position name="wrist_bend" class="sg90" joint="wrist_bend" ctrlrange="-1.5708 1.5708"/>
+  <position name="gripper" class="sg90" joint="gripper" ctrlrange="0 0.97738"/>
+ </actuator>
+</mujoco>
