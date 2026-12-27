@@ -1,0 +1,18 @@
+<mujoco model="gripper test">
+ <!-- The arm, a cube, and a post that holds the cube up until the gripper has it.
+      scripts/gripper_test.py sets the cube size, weight and friction. -->
+ <include file="robot_arm.xml"/>
+ <statistic center="0.12 0 0.12" extent="0.4"/>
+ <visual><headlight diffuse=".5 .5 .5" ambient=".35 .35 .35" specular="0 0 0"/><global azimuth="130" elevation="-20"/></visual>
+ <asset>
+  <texture type="skybox" builtin="gradient" rgb1=".85 .9 .95" rgb2=".55 .65 .75" width="256" height="256"/>
+  <texture name="grid" type="2d" builtin="checker" rgb1=".55 .58 .62" rgb2=".5 .53 .57" width="300" height="300"/>
+  <material name="grid" texture="grid" texrepeat="10 10" texuniform="true"/>
+ </asset>
+ <worldbody>
+  <light pos="0.5 -0.5 1.5" dir="-0.3 0.3 -1" directional="true"/>
+  <geom name="table" type="plane" size="0 0 .05" material="grid"/>
+  <body name="post" mocap="true"><geom name="post" type="box" size="0.008 0.008 0.05" rgba=".35 .3 .25 1"/></body>
+  <body name="cube"><freejoint name="cube"/><geom name="cube" type="box" size="0.0125 0.0125 0.0125" mass="0.02" rgba=".95 .5 .1 1"/></body>
+ </worldbody>
+</mujoco>

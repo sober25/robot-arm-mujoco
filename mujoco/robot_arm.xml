@@ -1,12 +1,14 @@
 <mujoco model="robot_arm">
  <!-- Zero pose: arm straight up, gripper closed. Units: metres, kg, radians. -->
  <compiler angle="radian" meshdir="../meshes" autolimits="true"/>
- <option integrator="implicitfast" timestep="0.002" cone="elliptic" impratio="10"/>
+ <option integrator="implicitfast" timestep="0.002" cone="elliptic" impratio="10" noslip_iterations="10"/>
 
  <default>
   <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2" mass="0"/></default>
   <default class="collision"><geom type="mesh" group="3" mass="0" rgba=".9 .3 .3 .4"/></default>
-  <default class="finger"><geom type="mesh" group="3" mass="0" rgba=".2 .8 .3 .5" friction="1 .01 .001" condim="4"/></default>
+  <!-- Fingers: friction 0.4 is a guess for bare PLA. The stiff solref here and noslip_iterations above stop
+       a held object from slowly creeping out of the grip. -->
+  <default class="finger"><geom type="mesh" group="3" mass="0" rgba=".2 .8 .3 .5" friction="0.4 .005 .0005" condim="4" solref="0.004 1" priority="1"/></default>
   <!-- Servo numbers: stall torque at 4.8 V. damping = stall torque / no-load speed. kp and armature are estimates. -->
   <default class="mg996r"><joint damping="0.15" armature="0.007" frictionloss="0.01"/><position kp="25" dampratio="1" forcerange="-0.922 0.922"/></default>
   <default class="sg90"><joint damping="0.02" armature="0.0015" frictionloss="0.002"/><position kp="5" dampratio="1" forcerange="-0.177 0.177"/></default>
