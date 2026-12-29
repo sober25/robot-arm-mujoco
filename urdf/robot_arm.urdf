@@ -82,10 +82,10 @@
   <inertial><origin xyz="-0.016 -0.0003412381 0.01549624"/><mass value="0.00101579"/><inertia ixx="1.3559e-07" iyy="1.33667e-07" izz="4.63223e-09" ixy="4.1399e-23" ixz="-8.25793e-23" iyz="2.84281e-09"/></inertial>
   <visual><geometry><mesh filename="visual/bar_b_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
  </link>
- <joint name="base_yaw" type="continuous">
+ <joint name="base_yaw" type="revolute">
   <parent link="base_link"/><child link="turntable"/>
   <origin xyz="0 0 0.09628"/><axis xyz="0 0 1"/>
-  <limit effort="0.922" velocity="6.16"/>
+  <limit lower="-1.5708" upper="1.5708" effort="0.922" velocity="6.16"/>
  </joint>
  <joint name="shoulder" type="revolute">
   <parent link="turntable"/><child link="upper_arm"/>
@@ -97,10 +97,10 @@
   <origin xyz="0 0 0.12"/><axis xyz="0 1 0"/>
   <limit lower="-1.5708" upper="1.5708" effort="0.922" velocity="6.16"/>
  </joint>
- <joint name="wrist_roll" type="continuous">
+ <joint name="wrist_roll" type="revolute">
   <parent link="forearm"/><child link="wrist_roll"/>
   <origin xyz="0.0053 0.0095 0"/><axis xyz="0 0 1"/>
-  <limit effort="0.177" velocity="8.7"/>
+  <limit lower="-1.5708" upper="1.5708" effort="0.177" velocity="8.7"/>
  </joint>
  <joint name="wrist_bend" type="revolute">
   <parent link="wrist_roll"/><child link="gripper_body"/>

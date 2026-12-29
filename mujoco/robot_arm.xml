@@ -69,7 +69,7 @@
    <geom class="collision" type="cylinder" size="0.049 0.028" pos="0 0 0.028"/>
    <body name="turntable" pos="0 0 0.09628">
     <inertial pos="-0.005866781 0.01814474 -0.01242099" mass="0.110624" fullinertia="6.92649e-05 7.19709e-05 6.77962e-05 2.25341e-06 1.05044e-05 -1.14649e-05"/>
-    <joint name="base_yaw" class="mg996r" axis="0 0 1"/>
+    <joint name="base_yaw" class="mg996r" axis="0 0 1" range="-1.5708 1.5708"/>
     <geom class="visual" mesh="turntable_print" material="print"/>
     <geom class="visual" mesh="turntable_mg996r" material="mg996r"/>
     <geom class="visual" mesh="turntable_horn" material="horn"/>
@@ -93,7 +93,7 @@
       <geom class="collision" mesh="forearm_sg90_col" name="forearm_sg90"/>
       <body name="wrist_roll" pos="0.0053 0.0095 0">
        <inertial pos="-0.005014125 0.003156061 0.1108366" mass="0.0220645" fullinertia="4.33452e-06 4.7425e-06 2.85547e-06 -9.70633e-10 -5.85354e-09 -3.27703e-07"/>
-       <joint name="wrist_roll" class="sg90" axis="0 0 1"/>
+       <joint name="wrist_roll" class="sg90" axis="0 0 1" range="-1.5708 1.5708"/>
        <geom class="visual" mesh="wrist_roll_print" material="print"/>
        <geom class="visual" mesh="wrist_roll_sg90" material="sg90"/>
        <geom class="collision" mesh="wrist_roll_print_col" name="wrist_roll_print"/>
@@ -174,10 +174,10 @@
  </equality>
 
  <actuator>
-  <position name="base_yaw" class="mg996r" joint="base_yaw" ctrlrange="-3.1416 3.1416"/>
+  <position name="base_yaw" class="mg996r" joint="base_yaw" ctrlrange="-1.5708 1.5708"/>
   <position name="shoulder" class="mg996r" joint="shoulder" ctrlrange="-1.5708 1.5708"/>
   <position name="elbow" class="mg996r" joint="elbow" ctrlrange="-1.5708 1.5708"/>
-  <position name="wrist_roll" class="sg90" joint="wrist_roll" ctrlrange="-3.1416 3.1416"/>
+  <position name="wrist_roll" class="sg90" joint="wrist_roll" ctrlrange="-1.5708 1.5708"/>
   <position name="wrist_bend" class="sg90" joint="wrist_bend" ctrlrange="-1.5708 1.5708"/>
   <position name="gripper" class="sg90" joint="gripper" ctrlrange="0 0.97738"/>
  </actuator>
