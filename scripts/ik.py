@@ -58,3 +58,13 @@ class ArmIK:
             if all(self.solve(point, lean) is not None for point in points):
                 return lean
         return None
+
+
+def smooth_lean(point):
+    """A lean (radians) that suits any point in the work area and changes smoothly.
+
+    best_lean picks from fixed steps, which would make the arm jump while moving freely.
+    """
+    distance = np.hypot(point[0], point[1])
+    lean = np.interp(distance, [0.165, 0.195, 0.225, 0.255, 0.285, 0.315], [-7, 2, 15, 30, 45, 62])
+    return np.radians(lean + 170 * (point[2] - 0.0125))
